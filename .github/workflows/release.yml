@@ -1,0 +1,71 @@
+# Publicar es empujar una etiqueta. Se construye una vez y esa misma imagen pasa por staging y producción.
+name: Release
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  publicar:
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - { nombre: api, archivo: backend/Dockerfile }
+          - { nombre: web, archivo: frontend/Dockerfile }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Versión y registro de imágenes
+        id: datos
+        run: |
+          echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          echo "imagenes=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ github.token }}" }
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ${{ matrix.archivo }}
+          push: true
+          tags: ${{ steps.datos.outputs.imagenes }}/${{ matrix.nombre }}:${{ steps.datos.outputs.version }}
+          cache-from: type=gha,scope=${{ matrix.nombre }}
+          cache-to: type=gha,scope=${{ matrix.nombre }},mode=max
+
+  notas:
+    needs: publicar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Notas sacadas del CHANGELOG
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '/^## \[/{ver=index($0,"[" v "]")>0} ver' CHANGELOG.md > notas.md
+          test -s notas.md || { echo "El CHANGELOG no tiene esta versión"; exit 1; }
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notas.md --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  staging:
+    needs: publicar
+    uses: ./.github/workflows/deploy.yml
+    with: { entorno: staging, version: "${{ github.ref_name }}" }
+    secrets: inherit
+
+  produccion:
+    needs: staging
+    # El entorno «produccion» pide la aprobación de una persona. Se configura en GitHub, no aquí.
+    uses: ./.github/workflows/deploy.yml
+    with: { entorno: produccion, version: "${{ github.ref_name }}" }
+    secrets: inherit

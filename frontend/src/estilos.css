@@ -1,0 +1,79 @@
+@import '@fontsource-variable/unbounded/wght.css';
+@import '@fontsource-variable/instrument-sans/wdth.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-rotulo: 'Unbounded Variable', sans-serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --color-senal: #ffc21a;
+  --color-tinta: #111113;
+  --color-rojo: #c81e0f;
+  --color-verde: #1f7a45;
+  --color-chapa: #eef0f2;
+  --color-chapa-2: #dfe2e6;
+  --color-humo: #595e66;
+  --color-cuadro: #0e0f11;
+  --color-cuadro-2: #191b1f;
+  --color-cuadro-3: #2a2d33;
+  --color-niebla: #9aa0a9;
+  --ease-salida: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); color: var(--color-tinta); background: #fff; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, a, label, summary { -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-tinta); outline-offset: 3px; border-radius: 4px; }
+  .oscuro :focus-visible { outline-color: var(--color-senal); }
+  ::selection { background: var(--color-tinta); color: var(--color-senal); }
+}
+
+@utility rotulo { font-family: var(--font-rotulo); font-weight: 750; letter-spacing: -0.045em; line-height: 1.02; }
+@utility cifras { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@utility boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.6rem 1.15rem;
+  border-radius: 8px; font-weight: 600; white-space: nowrap; background: var(--color-tinta); color: #fff;
+  transition: background 160ms, color 160ms, transform 160ms var(--ease-salida);
+  &:hover:not(:disabled) { background: #33353a; }
+  &:active:not(:disabled) { transform: scale(0.97); }
+  &:disabled { opacity: 0.45; }
+}
+@utility boton-claro {
+  background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor;
+  &:hover:not(:disabled) { background: color-mix(in srgb, currentColor 9%, transparent); }
+}
+@utility boton-senal { background: var(--color-senal); color: var(--color-tinta); &:hover:not(:disabled) { background: #ffd04d; } }
+@utility campo {
+  width: 100%; min-height: 2.75rem; padding: 0.6rem 0.9rem; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1.5px #b6bbc2;
+  &::placeholder { color: #6b7078; }
+  &:focus { outline: none; box-shadow: inset 0 0 0 2px var(--color-tinta); }
+}
+@utility pagina { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 3rem); }
+
+/* Las fichas suben al entrar en pantalla. Si el navegador no lo admite, simplemente están. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sube { animation: sube linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  }
+}
+@keyframes sube { from { opacity: 0; translate: 0 3rem; scale: 0.96; } }
+@keyframes aparece { from { opacity: 0; translate: 0 0.6rem; } }
+@keyframes late { 50% { opacity: 0.25; } }
+@keyframes sella { 0% { opacity: 0; scale: 2.2; } 60% { opacity: 1; scale: 0.94; } 100% { scale: 1; } }
+.aparece { animation: aparece 320ms var(--ease-salida) both; }
+.late { animation: late 1s ease-in-out infinite; }
+.sella { animation: sella 380ms var(--ease-salida) both; }
+
+::view-transition-group(*) { animation-duration: 340ms; animation-timing-function: var(--ease-salida); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important;
+  }
+}
+
+/* Una rejilla nunca es más ancha que su caja. Sin esto, un campo de texto ensancha la página en el móvil. */
+@layer base { .grid { grid-template-columns: minmax(0, 1fr); } }

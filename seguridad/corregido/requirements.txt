@@ -1,0 +1,1 @@
+# La aplicación corregida no usa plantillas. La mejor dependencia es la que no está.

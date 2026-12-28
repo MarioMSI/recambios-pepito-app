@@ -1,0 +1,13 @@
+**/.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/.*_cache
+.env
+.env.*
+.git
+datos
+render
+blender
+docs
+seguridad

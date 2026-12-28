@@ -1,0 +1,37 @@
+# Todo en local. docker compose up --build, y se abre http://localhost:8080
+services:
+  bd:
+    image: pgvector/pgvector:pg18-trixie
+    environment:
+      POSTGRES_USER: pepito
+      POSTGRES_DB: pepito
+      # Solo es accesible desde esta red. En producción la clave es obligatoria (compose.prod.yaml).
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-solo-en-local}
+    volumes: [bd:/var/lib/postgresql]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U pepito]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      PEPITO_ENTORNO: local
+      PEPITO_BASE_DATOS: postgresql+psycopg://pepito:${POSTGRES_PASSWORD:-solo-en-local}@bd:5432/pepito
+      PEPITO_PROVEEDOR: ${PEPITO_PROVEEDOR:-aula}
+      PEPITO_OPENAI_API_KEY: ${PEPITO_OPENAI_API_KEY:-}
+      PEPITO_ANTHROPIC_API_KEY: ${PEPITO_ANTHROPIC_API_KEY:-}
+      PEPITO_CLAVE_SESION: ${PEPITO_CLAVE_SESION:-}
+      PEPITO_SENTRY_DSN: ${PEPITO_SENTRY_DSN:-}
+    depends_on:
+      bd: { condition: service_healthy }
+
+  web:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    ports: ["8080:8080"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  bd:

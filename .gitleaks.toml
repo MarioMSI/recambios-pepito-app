@@ -1,0 +1,6 @@
+title = "Pepito"
+[extend]
+useDefault = true
+[[allowlists]]
+description = "Secretos falsos, puestos a propósito para la sesión 17 y para la batería de ataques"
+paths = ['''seguridad/laboratorio/.*''', '''backend/pepito/seguridad/ataques\.py''', '''backend/tests/.*''']

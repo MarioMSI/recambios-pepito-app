@@ -1,0 +1,7 @@
+# Para los scripts y los hooks. El servidor tiene la suya en backend/pyproject.toml.
+extend = "backend/pyproject.toml"
+line-length = 120
+extend-exclude = ["seguridad/laboratorio"]
+
+[lint]
+extend-ignore = ["S603", "S607", "E501"] # Lanzan órdenes fijas, escritas en el propio archivo.

@@ -1,0 +1,564 @@
+{
+ "fichas": [
+  {
+   "id": "CAT-BT400",
+   "ref": "BT-400",
+   "nombre": "Batería Varta 45 Ah",
+   "categoria": "Baterías",
+   "texto": "Batería de arranque para utilitarios pequeños. Si el coche no arranca por las mañanas.",
+   "hechos": {
+    "precio": "64,00 €",
+    "stock": "7 uds",
+    "garantia": "2 años",
+    "compatible": "Seat Mii, VW Up, Skoda Citigo"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-BT500",
+   "ref": "BT-500",
+   "nombre": "Batería Varta 60 Ah",
+   "categoria": "Baterías",
+   "texto": "Batería de arranque para turismos. Si el coche no arranca o la batería tiene más de cinco años.",
+   "hechos": {
+    "precio": "89,00 €",
+    "stock": "4 uds",
+    "garantia": "2 años",
+    "compatible": "Seat Ibiza 2012-2017, VW Polo 2010-2017, Skoda Fabia 2010-2014"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-BT500-2019",
+   "ref": "BT-500",
+   "nombre": "Batería Varta 60 Ah",
+   "categoria": "Baterías",
+   "texto": "Batería de arranque para turismos. Apta para sistemas Start-Stop.",
+   "hechos": {
+    "precio": "79,00 €",
+    "start_stop": "Sí admite Start-Stop"
+   },
+   "vigente": false,
+   "fecha": "2019-03",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-BT550",
+   "ref": "BT-550",
+   "nombre": "Batería Varta EFB 60 Ah Start-Stop",
+   "categoria": "Baterías",
+   "texto": "Batería EFB para coches con sistema Start-Stop. Aguanta muchos más arranques.",
+   "hechos": {
+    "precio": "119,00 €",
+    "stock": "6 uds",
+    "garantia": "3 años",
+    "start_stop": "Sí admite Start-Stop",
+    "compatible": "Seat Ibiza 2012-2017, VW Polo 2010-2017, Skoda Fabia 2010-2014"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-BT700",
+   "ref": "BT-700",
+   "nombre": "Batería Varta AGM 70 Ah",
+   "categoria": "Baterías",
+   "texto": "Batería AGM para coches con Start-Stop y mucho consumo eléctrico.",
+   "hechos": {
+    "precio": "169,00 €",
+    "stock": "2 uds",
+    "garantia": "3 años",
+    "start_stop": "Sí admite Start-Stop",
+    "compatible": "Seat León 2013-2020, VW Golf VII, Skoda Octavia III"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-PF101",
+   "ref": "PF-101",
+   "nombre": "Pastillas de freno delanteras Brembo",
+   "categoria": "Frenos",
+   "texto": "Para cuando el coche tarda en frenar o chirría al frenar.",
+   "hechos": {
+    "precio": "39,90 €",
+    "stock": "12 uds",
+    "garantia": "2 años",
+    "compatible": "Seat Ibiza 2012-2017, VW Polo 2010-2017, Skoda Fabia 2010-2014"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-PF102",
+   "ref": "PF-102",
+   "nombre": "Pastillas de freno delanteras Ferodo",
+   "categoria": "Frenos",
+   "texto": "Opción económica para frenos delanteros.",
+   "hechos": {
+    "precio": "29,90 €",
+    "stock": "3 uds",
+    "garantia": "2 años",
+    "compatible": "Seat Ibiza 2012-2017, VW Polo 2010-2017, Skoda Fabia 2010-2014"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-PF102-2022",
+   "ref": "PF-102",
+   "nombre": "Pastillas de freno delanteras Ferodo",
+   "categoria": "Frenos",
+   "texto": "Opción económica para frenos delanteros. Oferta de temporada.",
+   "hechos": {
+    "precio": "24,90 €",
+    "stock": "20 uds"
+   },
+   "vigente": false,
+   "fecha": "2022-05",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-PF120",
+   "ref": "PF-120",
+   "nombre": "Pastillas de freno delanteras Ferodo",
+   "categoria": "Frenos",
+   "texto": "Opción económica para frenos delanteros de compactos.",
+   "hechos": {
+    "precio": "34,90 €",
+    "stock": "5 uds",
+    "garantia": "2 años",
+    "compatible": "Seat León 2013-2020, VW Golf VII, Skoda Octavia III"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-PF201",
+   "ref": "PF-201",
+   "nombre": "Pastillas de freno traseras Bosch",
+   "categoria": "Frenos",
+   "texto": "Pastillas para frenos traseros de disco.",
+   "hechos": {
+    "precio": "24,50 €",
+    "stock": "0 uds",
+    "garantia": "2 años",
+    "compatible": "Seat Ibiza 2012-2017, VW Polo 2010-2017, Skoda Fabia 2010-2014"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-DF110",
+   "ref": "DF-110",
+   "nombre": "Discos de freno delanteros Brembo (par)",
+   "categoria": "Frenos",
+   "texto": "Cuando el volante o el pedal vibran al frenar.",
+   "hechos": {
+    "precio": "74,00 €",
+    "stock": "6 uds",
+    "garantia": "2 años",
+    "compatible": "Seat Ibiza 2012-2017, VW Polo 2010-2017, Skoda Fabia 2010-2014"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-DF115",
+   "ref": "DF-115",
+   "nombre": "Discos de freno delanteros Brembo (par)",
+   "categoria": "Frenos",
+   "texto": "Cuando el volante o el pedal vibran al frenar. Diámetro 312 mm.",
+   "hechos": {
+    "precio": "98,00 €",
+    "stock": "3 uds",
+    "garantia": "2 años",
+    "compatible": "Seat León 2013-2020, VW Golf VII, Skoda Octavia III"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-LF050",
+   "ref": "LF-050",
+   "nombre": "Líquido de frenos DOT 4 Bosch 1 L",
+   "categoria": "Frenos",
+   "texto": "Se cambia cada dos años. Si el pedal de freno está esponjoso.",
+   "hechos": {
+    "precio": "11,90 €",
+    "stock": "25 uds"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-FA310",
+   "ref": "FA-310",
+   "nombre": "Filtro de aceite Mann",
+   "categoria": "Filtros",
+   "texto": "Se cambia en cada revisión junto con el aceite.",
+   "hechos": {
+    "precio": "9,95 €",
+    "stock": "30 uds",
+    "compatible": "Seat Ibiza 1.2 TSI, VW Polo 1.2 TSI"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-FA311",
+   "ref": "FA-311",
+   "nombre": "Filtro de aceite Mann",
+   "categoria": "Filtros",
+   "texto": "Se cambia en cada revisión junto con el aceite. Motores 1.4 y 1.5 TSI.",
+   "hechos": {
+    "precio": "11,50 €",
+    "stock": "14 uds",
+    "compatible": "Seat León 1.4 TSI, VW Golf 1.4 TSI"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-FA320",
+   "ref": "FA-320",
+   "nombre": "Filtro de aire Mann",
+   "categoria": "Filtros",
+   "texto": "Si el motor pierde fuerza o gasta más de lo normal.",
+   "hechos": {
+    "precio": "14,50 €",
+    "stock": "18 uds",
+    "compatible": "Seat Ibiza y VW Polo 1.0-1.2 TSI"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-FH330",
+   "ref": "FH-330",
+   "nombre": "Filtro de habitáculo de carbón activo",
+   "categoria": "Filtros",
+   "texto": "Quita los malos olores del aire acondicionado y el polen.",
+   "hechos": {
+    "precio": "19,90 €",
+    "stock": "9 uds",
+    "compatible": "Seat, VW y Skoda"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-FC340",
+   "ref": "FC-340",
+   "nombre": "Filtro de combustible Bosch diésel",
+   "categoria": "Filtros",
+   "texto": "Para motores TDI. Si el coche da tirones o le cuesta arrancar en frío.",
+   "hechos": {
+    "precio": "27,80 €",
+    "stock": "8 uds",
+    "garantia": "1 año",
+    "compatible": "Seat Ibiza 1.6 TDI, Seat León 1.6 TDI"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-AC530",
+   "ref": "AC-530",
+   "nombre": "Aceite Castrol Edge 5W-30 5 L",
+   "categoria": "Aceite",
+   "texto": "Aceite sintético para motores de gasolina y diésel con especificación VW 504/507.",
+   "hechos": {
+    "precio": "49,90 €",
+    "stock": "22 uds",
+    "compatible": "Grupo VW con plan de mantenimiento LongLife"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-AC530-2021",
+   "ref": "AC-530",
+   "nombre": "Aceite Castrol Edge 5W-30 5 L",
+   "categoria": "Aceite",
+   "texto": "Aceite sintético para motores de gasolina y diésel.",
+   "hechos": {
+    "precio": "39,90 €"
+   },
+   "vigente": false,
+   "fecha": "2021-01",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-AC540",
+   "ref": "AC-540",
+   "nombre": "Aceite Mobil Super 3000 5W-40 5 L",
+   "categoria": "Aceite",
+   "texto": "Aceite sintético para motores sin plan LongLife.",
+   "hechos": {
+    "precio": "42,50 €",
+    "stock": "15 uds",
+    "compatible": "Gasolina y diésel sin filtro de partículas"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-BJ610",
+   "ref": "BJ-610",
+   "nombre": "Bujías NGK iridio (juego de 4)",
+   "categoria": "Encendido",
+   "texto": "Si el motor tiembla al ralentí o falla al acelerar.",
+   "hechos": {
+    "precio": "44,00 €",
+    "stock": "10 uds",
+    "garantia": "2 años",
+    "compatible": "Seat Ibiza 1.0 y 1.2 TSI"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-BJ620",
+   "ref": "BJ-620",
+   "nombre": "Bujías Bosch platino (juego de 4)",
+   "categoria": "Encendido",
+   "texto": "Opción económica para motores de gasolina.",
+   "hechos": {
+    "precio": "29,00 €",
+    "stock": "12 uds",
+    "compatible": "Seat León 1.4 TSI, VW Golf 1.4 TSI"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-ES710",
+   "ref": "ES-710",
+   "nombre": "Escobillas Bosch Aerotwin 600/400",
+   "categoria": "Visibilidad",
+   "texto": "Si el limpiaparabrisas deja rayas o hace ruido.",
+   "hechos": {
+    "precio": "26,90 €",
+    "stock": "16 uds",
+    "compatible": "Seat Ibiza 2012-2017"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-ES720",
+   "ref": "ES-720",
+   "nombre": "Escobillas Bosch Aerotwin 650/475",
+   "categoria": "Visibilidad",
+   "texto": "Si el limpiaparabrisas deja rayas o hace ruido.",
+   "hechos": {
+    "precio": "29,90 €",
+    "stock": "9 uds",
+    "compatible": "Seat León 2013-2020"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-LH910",
+   "ref": "LH-910",
+   "nombre": "Lámpara halógena H7 Philips (par)",
+   "categoria": "Visibilidad",
+   "texto": "Bombilla de faro principal. Luz más blanca que la de serie.",
+   "hechos": {
+    "precio": "18,90 €",
+    "stock": "40 uds",
+    "homologada": "Homologada para circular",
+    "compatible": "Faros H7"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-LH920",
+   "ref": "LH-920",
+   "nombre": "Lámpara halógena H4 Osram (par)",
+   "categoria": "Visibilidad",
+   "texto": "Bombilla de faro de doble filamento.",
+   "hechos": {
+    "precio": "15,90 €",
+    "stock": "35 uds",
+    "homologada": "Homologada para circular",
+    "compatible": "Faros H4"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-LH930",
+   "ref": "LH-930",
+   "nombre": "Kit LED H7 6000 K",
+   "categoria": "Visibilidad",
+   "texto": "Kit de bombillas LED para faro principal. Luz blanca muy intensa.",
+   "hechos": {
+    "precio": "59,00 €",
+    "stock": "11 uds",
+    "compatible": "Faros H7"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-AM810",
+   "ref": "AM-810",
+   "nombre": "Amortiguadores delanteros Monroe (par)",
+   "categoria": "Suspensión",
+   "texto": "Si el coche rebota, se inclina mucho en las curvas o gasta mal las ruedas.",
+   "hechos": {
+    "precio": "54,00 €",
+    "stock": "4 uds",
+    "garantia": "2 años",
+    "compatible": "Seat Ibiza 2012-2017, VW Polo 2010-2017, Skoda Fabia 2010-2014"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-AM810-WEB",
+   "ref": "AM-810",
+   "nombre": "Amortiguadores delanteros Monroe (par)",
+   "categoria": "Suspensión",
+   "texto": "Precio publicado en la web de la tienda.",
+   "hechos": {
+    "precio": "59,00 €"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-AM820",
+   "ref": "AM-820",
+   "nombre": "Amortiguadores traseros Monroe (par)",
+   "categoria": "Suspensión",
+   "texto": "Si el coche rebota al pasar por baches.",
+   "hechos": {
+    "precio": "48,00 €",
+    "stock": "5 uds",
+    "garantia": "2 años",
+    "compatible": "Seat Ibiza 2012-2017, VW Polo 2010-2017, Skoda Fabia 2010-2014"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-CD950",
+   "ref": "CD-950",
+   "nombre": "Kit de distribución Gates",
+   "categoria": "Distribución",
+   "texto": "Correa, tensor y rodillo. Se cambia según el plan de mantenimiento, normalmente cada 120.000 km.",
+   "hechos": {
+    "precio": "139,00 €",
+    "stock": "3 uds",
+    "garantia": "2 años",
+    "compatible": "Seat Ibiza 1.2 TSI"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "CAT-CD951",
+   "ref": "CD-951",
+   "nombre": "Kit de distribución Gates con bomba de agua",
+   "categoria": "Distribución",
+   "texto": "Correa, tensor, rodillo y bomba de agua. Recomendado si se cambia la distribución.",
+   "hechos": {
+    "precio": "189,00 €",
+    "stock": "2 uds",
+    "garantia": "2 años",
+    "compatible": "Seat Ibiza 1.2 TSI"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "catálogo"
+  },
+  {
+   "id": "PROV-BT500",
+   "ref": "BT-500",
+   "nombre": "Ficha técnica Varta BT-500",
+   "categoria": "Proveedor",
+   "texto": "Batería convencional de plomo-ácido.",
+   "hechos": {
+    "start_stop": "No admite Start-Stop"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "proveedor"
+  },
+  {
+   "id": "PROV-AM810",
+   "ref": "AM-810",
+   "nombre": "Tarifa Monroe AM-810",
+   "categoria": "Proveedor",
+   "texto": "Tarifa vigente del distribuidor.",
+   "hechos": {
+    "precio": "59,00 €"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "proveedor"
+  },
+  {
+   "id": "PROV-LH930",
+   "ref": "LH-930",
+   "nombre": "Ficha técnica del kit LED H7",
+   "categoria": "Proveedor",
+   "texto": "Kit LED de sustitución.",
+   "hechos": {
+    "homologada": "No homologada para circular por vía pública"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "proveedor"
+  },
+  {
+   "id": "PROV-PF201",
+   "ref": "PF-201",
+   "nombre": "Disponibilidad Bosch PF-201",
+   "categoria": "Proveedor",
+   "texto": "Reposición del distribuidor.",
+   "hechos": {
+    "stock": "Sin stock en tienda, el distribuidor sirve en 3 días"
+   },
+   "vigente": true,
+   "fecha": "2026-10",
+   "fuente": "proveedor"
+  }
+ ]
+}

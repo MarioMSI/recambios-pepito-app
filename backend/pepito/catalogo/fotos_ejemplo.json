@@ -1,0 +1,20 @@
+{
+ "3292b9609b67363f63ed4bf974a507b2f4eb4abe59119f972fb93eaa59a798d9": {
+  "pieza": "Pastillas de freno delanteras",
+  "estado": "El material de fricción se ve entero en las tres que aparecen",
+  "seguro": true,
+  "duda": null
+ },
+ "0037c1d9c636a5ea2128385c5221b976c239351d101a862c550f234125e11bf2": {
+  "pieza": "Discos de freno delanteros",
+  "estado": "Superficie lisa, sin surcos a la vista",
+  "seguro": true,
+  "duda": null
+ },
+ "ef6d33279592184067ba5345e94bc4bccddfddc267aad224fc0e7ca21f9ac1b7": {
+  "pieza": "Podría ser un kit de distribución",
+  "estado": "No se aprecia",
+  "seguro": false,
+  "duda": "La foto está movida. Haz otra con más luz y sin mover el móvil."
+ }
+}

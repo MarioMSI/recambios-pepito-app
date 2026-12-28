@@ -1,0 +1,2 @@
+# Versión antigua con fallos publicados. Está aquí para que pip-audit la encuentre. No la instales.
+jinja2==2.10

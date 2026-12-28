@@ -1,0 +1,49 @@
+# Lleva una versión ya publicada a un entorno. Volver atrás es lanzarlo a mano con la versión anterior.
+name: Desplegar
+on:
+  workflow_call:
+    inputs:
+      entorno: { type: string, required: true }
+      version: { type: string, required: true }
+  workflow_dispatch:
+    inputs:
+      entorno: { type: choice, options: [staging, produccion], required: true }
+      version: { type: string, required: true, description: "Por ejemplo v1.0.0" }
+
+permissions:
+  contents: read
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Cada entorno tiene sus secretos y sus reglas. Los de producción no se ven desde staging.
+    environment: { name: "${{ inputs.entorno }}", url: "${{ vars.URL }}" }
+    # Nunca dos despliegues a la vez en el mismo sitio, y ninguno se corta a medias.
+    concurrency: { group: "desplegar-${{ inputs.entorno }}", cancel-in-progress: false }
+    env:
+      SERVIDOR: ${{ secrets.SERVIDOR }}
+      VERSION: ${{ inputs.version }}
+      URL: ${{ vars.URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Preparar la conexión
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "La versión tiene que ser como v1.0.0"; exit 1; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$CLAVE" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$HUELLA" > ~/.ssh/known_hosts
+        env:
+          CLAVE: ${{ secrets.CLAVE_SSH }}
+          HUELLA: ${{ secrets.HUELLA_SSH }}
+      # El archivo .env vive en el servidor. Por aquí solo viaja el número de versión.
+      - name: Desplegar
+        run: |
+          scp compose.prod.yaml "$SERVIDOR:pepito/compose.yaml"
+          # La versión se resuelve aquí a propósito y ya está validada.
+          # shellcheck disable=SC2029
+          ssh "$SERVIDOR" "cd pepito && VERSION=${VERSION#v} docker compose pull -q && VERSION=${VERSION#v} docker compose up -d --wait"
+      - name: Comprobar que responde con la versión nueva
+        run: |
+          curl --fail --silent --retry 10 --retry-delay 3 --retry-all-errors "$URL/api/salud" | tee salud.json
+          grep -q "\"version\":\"${VERSION#v}\"" salud.json

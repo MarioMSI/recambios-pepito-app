@@ -1,0 +1,9 @@
+# Quién tiene que aprobar cada zona. Cambia los nombres por los de tu equipo antes de activar la regla.
+# La última línea que encaja es la que manda.
+*                                        @equipo/pepito
+/backend/pepito/seguridad/               @equipo/seguridad
+/backend/pepito/agente/permisos.py       @equipo/seguridad
+/backend/pepito/modelos.py               @equipo/datos
+/.github/                                @equipo/plataforma
+/.claude/                                @equipo/plataforma
+/AGENTS.md                               @equipo/plataforma

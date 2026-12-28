@@ -1,0 +1,49 @@
+# Staging y producción. Usa imágenes ya construidas y probadas, no el código.
+#   VERSION=1.0.0 docker compose -f compose.prod.yaml up -d --wait
+# Lo que lleva :? no tiene valor por defecto. Si falta, no arranca, y es lo que queremos.
+services:
+  bd:
+    image: pgvector/pgvector:pg18-trixie
+    environment:
+      POSTGRES_USER: pepito
+      POSTGRES_DB: pepito
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta la clave de la base de datos}
+    volumes: [bd:/var/lib/postgresql]
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U pepito]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    image: ${IMAGENES:?Falta de dónde bajar las imágenes}/api:${VERSION:?Falta la versión}
+    environment:
+      PEPITO_ENTORNO: ${PEPITO_ENTORNO:?Pon staging o produccion}
+      PEPITO_BASE_DATOS: postgresql+psycopg://pepito:${POSTGRES_PASSWORD}@bd:5432/pepito
+      PEPITO_CLAVE_SESION: ${PEPITO_CLAVE_SESION:?Falta la clave de las sesiones}
+      PEPITO_PROVEEDOR: ${PEPITO_PROVEEDOR:-aula}
+      PEPITO_OPENAI_API_KEY: ${PEPITO_OPENAI_API_KEY:-}
+      PEPITO_ANTHROPIC_API_KEY: ${PEPITO_ANTHROPIC_API_KEY:-}
+      PEPITO_SENTRY_DSN: ${PEPITO_SENTRY_DSN:-}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    mem_limit: 768m
+    depends_on:
+      bd: { condition: service_healthy }
+
+  web:
+    image: ${IMAGENES}/web:${VERSION}
+    # Solo en la propia máquina. Delante va el proxy que pone HTTPS (docs/despliegue.md).
+    ports: ["127.0.0.1:${PUERTO:-8080}:8080"]
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  bd:

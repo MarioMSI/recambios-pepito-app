@@ -1,0 +1,15 @@
+render/
+datos/
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+coverage/

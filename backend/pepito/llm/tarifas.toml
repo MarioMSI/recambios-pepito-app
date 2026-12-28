@@ -1,0 +1,32 @@
+# USD por millón de tokens, tarifa estándar y contexto corto. Cambian a menudo.
+# Comprobadas el 2026-12-28 en developers.openai.com/api/docs/pricing y platform.claude.com/docs/en/models/overview.
+# Antes de dar la clase, volver a mirarlas y actualizar esta fecha.
+comprobadas = "2026-12-28"
+
+[openai]
+rapido = "gpt-6-luna"
+potente = "gpt-6.2-sol"
+
+[anthropic]
+rapido = "claude-haiku-5-5"
+potente = "claude-sonnet-5-6"
+
+[precios."gpt-6-luna"]
+entrada = 0.10
+cache = 0.01
+salida = 0.50
+
+[precios."gpt-6.2-sol"]
+entrada = 2.00
+cache = 0.10
+salida = 10.00
+
+[precios."claude-haiku-5-5"] # La página dice «desde». Puede ser más en contextos largos.
+entrada = 0.10
+cache = 0.01
+salida = 0.50
+
+[precios."claude-sonnet-5-6"]
+entrada = 2.00
+cache = 0.10
+salida = 10.00

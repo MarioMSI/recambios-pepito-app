@@ -1,0 +1,31 @@
+name: Seguridad
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1" # Los lunes, por si aparece un fallo en una dependencia que no hemos tocado.
+
+permissions:
+  contents: read
+
+jobs:
+  auditoria:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - uses: astral-sh/setup-uv@v10.4.2
+        with: { enable-cache: true, cache-dependency-glob: backend/uv.lock }
+      - uses: pnpm/action-setup@v6
+        with: { version: 12 }
+      - run: uv sync --locked --project backend
+      - name: Análisis estático, secretos y dependencias
+        run: uv run --project backend python .claude/skills/auditoria/scripts/auditar.py
+      - name: Secretos en todo el historial
+        run: >-
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1
+          git /repo --config /repo/.gitleaks.toml --redact --no-banner
+      - name: La puerta detecta los fallos del laboratorio
+        run: uv run --project backend python seguridad/probar.py

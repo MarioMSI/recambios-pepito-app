@@ -1,0 +1,7 @@
+{"politicas": [
+ {"id": "POL-ENVIOS", "titulo": "Envíos", "texto": "Península en 24 a 48 horas. Gratis a partir de 50 euros. Por debajo, 4,95 euros. Baleares y Canarias, consultar."},
+ {"id": "POL-DEVOLUCIONES", "titulo": "Devoluciones", "texto": "14 días desde la entrega, con la pieza sin montar y en su embalaje original. Las piezas eléctricas montadas no se pueden devolver. Cada solicitud la revisa una persona del mostrador."},
+ {"id": "POL-GARANTIA", "titulo": "Garantía", "texto": "La garantía cubre defectos de fabricación y se tramita con el número de pedido. El plazo de cada pieza está en su ficha. No cubre el desgaste normal ni un montaje incorrecto."},
+ {"id": "POL-MONTAJE", "titulo": "Montaje", "texto": "En la tienda no montamos piezas. Los frenos, la suspensión y la distribución afectan a la seguridad y conviene que los monte un taller."},
+ {"id": "POL-CONTACTO", "titulo": "Contacto", "texto": "Teléfono 960 00 00 00, de lunes a viernes de 9 a 18 h. El mostrador responde las solicitudes en horario de tienda."}
+]}
